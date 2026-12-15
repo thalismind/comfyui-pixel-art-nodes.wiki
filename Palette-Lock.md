@@ -40,4 +40,4 @@ Works on every Turbo model. On Turbo 2-step the lock acts like a snap; for a vis
 
 0.3.0 starts the pull at `t_max` 0.5 with a ramp (it was 0.3 at full strength). Saved workflows keep their `t_max` but get the ramp, so their pull is weaker. For the old behaviour set `schedule` flat and `t_max` 0.3.
 
-Lospec palettes: **Pixel Art Lospec Palette** loads any palette by slug (`sweetie-16`) and gives its author credit.
+Lospec palettes: install [Pixel Art Lospec Palettes](https://github.com/thalismind/comfyui-pixel-art-lospec); its **Pixel Art Lospec Palette** node loads any palette by slug (`sweetie-16`), gives its author credit, and connects its `hex` output to Pixel Art Palette's `custom_hex`.
