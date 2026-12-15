@@ -14,6 +14,7 @@ Read [[Architecture]] first. Contributions go through pull requests on [GitHub](
 | `web/` | frontend extensions: the model picker, and the 0.1.x `shift` migration |
 | `example_workflows/` | canvas JSON, API JSON (`api/`) and PNGs with embedded workflows |
 | `tests/` | the weight-free CPU suite |
+| `.github/scripts/` | `scan_package.py` (the registry package scan) and its allowlist, `github_release.sh` (release pages) |
 | `scripts/` | weight checks (`check_matrix`, `check_reference`, `check_adapters`), `game_jam_kit.py`, `tileset_parity.py` |
 
 ## Adding a node
@@ -48,6 +49,7 @@ HF_HUB_OFFLINE=1 PYTHONPATH=/path/to/ComfyUI python -m unittest discover -s test
 ```
 
 - CI (GitHub and Forgejo Actions) runs this on every push and pull request against a **pinned ComfyUI checkout**, with no model weights.
+- **Package scan:** before the tests, CI runs `.github/scripts/scan_package.py` over the files the Comfy registry receives (`git ls-files` minus `.comfyignore`) and fails on network, process, environment, pickle and `torch.load` calls outside `.github/scripts/scan_allowlist.txt` (empty). The registry's own scanner hides a flagged version from ComfyUI Manager, which is why the Lospec node (the one network fetch) moved to [its own pack](https://github.com/thalismind/comfyui-pixel-art-lospec) in 0.3.1. Code that needs the network belongs in a separate pack.
 - It covers node sockets, solver guidance and self-conditioning, LoRA isolation, mask polarity, the Prism conditioning contract, pinned downloads (with a tiny random Prism), and each feature module.
 - **`tests/test_workflows.py`** checks every example canvas's `widgets_values` against the nodes' current inputs, and that each example PNG's embedded workflow equals its JSON. Run it after changing any input list.
 - Real Prism weights: set `PIXEL_ART_PRISM_60M` and `PIXEL_ART_PRISM_140M` to clones of the Hub repos; otherwise those tests are skipped.
@@ -62,4 +64,11 @@ The unit suite cannot see what the frontend does with a saved canvas, so before 
 3. **Turbo pass:** switch the picker to Turbo 20 and 5-step and run again; note what degrades (it caught the tileset and 5-step edit notes).
 4. Run it twice to confirm the results are deterministic.
 
-For the 0.3.0 release this ran all 27 examples through the API and all 27 canvases through the frontend (identical images, pixel for pixel), plus a Turbo pass over the 25 examples that existed before the two new nodes (44 runs).
+For the 0.3.0 release the end-to-end check ran all 27 examples through the API and all 27 canvases through the frontend (identical images, pixel for pixel), plus a Turbo pass over the 25 examples that existed before the two new nodes (44 runs). The pack has 26 examples since 0.3.1; the Lospec example moved to the Lospec pack.
+
+## Releasing
+
+1. Bump `version` in `pyproject.toml`, add the CHANGELOG section (and optionally `RELEASE_NOTES_<version>.md`), merge to `main`.
+2. Push the tag `v<version>`. [publish.yml](https://github.com/thalismind/comfyui-pixel-art-nodes/blob/main/.github/workflows/publish.yml) checks that the tag matches `pyproject.toml`, runs the package scan and the test suite, publishes to the Comfy registry, then creates the GitHub release page from a root `RELEASE_NOTES_<version>.md` or else the CHANGELOG section.
+3. The manual **GitHub release** workflow ([github-release.yml](https://github.com/thalismind/comfyui-pixel-art-nodes/blob/main/.github/workflows/github-release.yml)) creates or updates the page for an existing tag.
+4. Check that ComfyUI Manager offers the new version (the registry can hold a version as pending or flagged).

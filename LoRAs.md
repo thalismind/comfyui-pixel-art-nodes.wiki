@@ -1,6 +1,6 @@
 # LoRAs
 
-More than twenty-five LoRAs are published for Solstice d62-1211: styles, materials, frames, portraits, characters, tilesets and [[Sliders]]. [Browse them on Hugging Face](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art); each card gives its trigger and strength range. The [README](https://github.com/thalismind/comfyui-pixel-art-nodes#loras) lists a starter set.
+37 LoRAs are published for Solstice d62-1211: 17 styles and materials (frames and Rarity included), 9 characters, 4 holiday LoRAs, 3 tools (Doodle, Portrait, Tileset) and 4 [[Sliders]]. [Browse them on Hugging Face](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art); each card gives its trigger and strength range. The [README](https://github.com/thalismind/comfyui-pixel-art-nodes#loras) lists a starter set.
 
 ## Basics
 

@@ -58,7 +58,7 @@ Solstice reads prompts with T5Gemma-2b or a small distilled **Solstice Prism** e
 ## 4. First workflow
 
 1. Open ComfyUI's **Templates** browser → Extensions → comfyui-pixel-art-nodes → **solstice** (or drag `solstice.png` from [example_workflows](https://github.com/thalismind/comfyui-pixel-art-nodes/blob/main/example_workflows/README.md) onto the canvas).
-2. Queue it. Missing weights (⬇ in the picker) download into `ComfyUI/models/pixel_art/` on the first run, checked against the Hub's SHA-256.
+2. Queue it. Missing weights (⬇ in the picker) download into `ComfyUI/models/pixel_art/` on the first run through `huggingface_hub`, checked against the Hub's size and SHA-256. A `.cache/huggingface` folder appears beside them: that is the Hub library's bookkeeping, and an interrupted download waits there as an `.incomplete` file and resumes on the next run. `HF_TOKEN`, `HF_ENDPOINT` and `HF_HUB_OFFLINE` work as in other Hugging Face tools; for machines without internet see [[Troubleshooting#downloads]].
 3. Change the prompt (see [[Prompting Tips]]) and the seed.
 4. To scale up for viewing, use nearest-neighbour scaling only. Save Image keeps the alpha channel.
 

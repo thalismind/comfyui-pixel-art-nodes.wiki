@@ -13,15 +13,23 @@
 
 0.3.0's palette lock starts at `t_max` 0.5 with a ramp. Saved workflows keep their `t_max` but get the ramp. For the old pull set `schedule` flat and `t_max` 0.3. See [[Palette Lock]].
 
+### "Pixel Art Lospec Palette" is missing
+
+In 0.3.1 the Lospec node moved to its own pack, [Pixel Art Lospec Palettes](https://github.com/thalismind/comfyui-pixel-art-lospec), so the main pack makes no network requests of its own for palettes. Install that pack (ComfyUI Manager: search **Pixel Art Lospec Palettes**) and workflows saved with the node load again; palettes it cached are reused. Or paste the palette's `#rrggbb` list into Pixel Art Palette's `custom_hex`. See [[Palette Lock]].
+
 ### A LoRA does nothing, or the error says it is incompatible
 
 A LoRA fits only the release it was trained on. Check that **Pixel Art Model** is on the same release as the LoRA (d62-1211 LoRAs on d62-1211 models), that the trigger is in the prompt, and that the model is Safetensors, not ONNX.
 
 ## Downloads
 
-- **⬇ in the model picker** means the file will download on first use into `ComfyUI/models/pixel_art/`, with progress on the node. Downloads come from pinned revisions and are checked against the Hub's SHA-256; a partial download is discarded, and Interrupt cancels one.
-- **"SHA-256 mismatch" / "Incomplete download":** delete the file it names and run again (a proxy or a full disk is the usual cause).
-- **Offline machines:** copy the `pytorch/...` or `onnx/...` file from the [model repo](https://huggingface.co/ThalisAI/solstice-62m-pixel-art) into `ComfyUI/models/pixel_art/`, keeping its relative path.
+- **⬇ in the model picker** means the file will download on first use into `ComfyUI/models/pixel_art/`, with progress on the node. Since 0.3.1 downloads go through `huggingface_hub` from pinned revisions and are checked against the Hub's size and SHA-256. Files already in place are used without a network call.
+- **The `.cache/huggingface` folder** beside the downloaded files is the Hub library's bookkeeping. Leave it; deleting it is harmless once every download has finished.
+- **Interrupted downloads resume.** Interrupt cancels a download; the partial file stays in `.cache/huggingface/download/` as `<name>.incomplete` (not `.part`) and the next run continues from it. To start over, delete that `.incomplete` file.
+- **"SHA-256 mismatch" / "Incomplete download":** the pack deletes the bad file; run again (a proxy or a full disk is the usual cause).
+- **Slow or no progress bar:** byte progress and Interrupt during a transfer need `huggingface_hub` 1.1 or later; older versions download with progress at the start and end only.
+- **Environment variables** work as in other Hugging Face tools: `HF_TOKEN` (a token, for rate limits or a private mirror), `HF_ENDPOINT` (a mirror), `HF_HOME` and `HF_HUB_OFFLINE=1` (no network: missing files raise an error naming the folder to fill).
+- **Offline machines:** copy the `pytorch/...` or `onnx/...` file from the [model repo](https://huggingface.co/ThalisAI/solstice-62m-pixel-art) into `ComfyUI/models/pixel_art/`, keeping its relative path; for Prism, copy the repo's files into `ComfyUI/models/text_encoders/<repo name>/`.
 - **T5Gemma-2b is gated.** Accept its terms on Hugging Face and log in, or pick `Solstice T5Gemma-2b fp8` or a Prism encoder (ungated) with `allow_download` on.
 - **"Encoder family does not match":** Solstice needs T5Gemma-2b or Prism; Nyx needs SigLIP. Load the encoder for the same family as the model.
 

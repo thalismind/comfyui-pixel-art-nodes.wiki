@@ -7,12 +7,12 @@ Slider LoRAs move one attribute with the LoRA strength. There is no trigger word
 | [Light](https://huggingface.co/ThalisAI/solstice-light-slider) | darker, night or shadow | lighter, sunlit | -1.5 to +1.5 |
 | [Warm](https://huggingface.co/ThalisAI/solstice-warm-slider) | cool, bluish light | warm, golden light | -1.5 to +1.5 |
 | [Scary](https://huggingface.co/ThalisAI/solstice-scary-slider) | cute: round, pastel, big eyes | scary: dark, glowing eyes, fangs | -1.5 to +1.5 |
-| [Flatten](https://huggingface.co/ThalisAI/solstice-flatten-slider) | not recommended | flat colour fills, outlines kept | **0 to +1** (+1.25 at most) |
+| [Flatten](https://huggingface.co/ThalisAI/solstice-flatten-slider) | more shading and contrast (the weaker side) | flat colour fills, outlines kept | **0 to +1** for flattening; -1.25 to +1.25 tested |
 
 - **±1 is the trained end; ±0.5 is a clean halfway version.** ±1.5 is stronger and starts to change the drawing (about 10% of the silhouette).
 - **Light and Warm are close to linear and symmetric**, and each moves only its attribute (Warm does not lighten; Light barely warms).
 - **Scary works best on creatures.** Objects get a face at the cute end and teeth or glowing eyes at the scary end.
-- **Flatten is one-sided:** +1 drops about 58 distinct colours per sprite; negative strengths add only a little shading, and at -1.5 shapes melt (a chair loses its legs).
+- **Flatten is strongest on the flat side:** +1 drops about 58 distinct colours per sprite. Negative strengths add shades and contrast and hold up to -1.25; at -1.5 shapes melt (a chair loses its legs).
 - **Stack sliders** with several LoRA nodes; each is an independent strength.
 - Keep the seed fixed to see one sprite move along the slider.
 
