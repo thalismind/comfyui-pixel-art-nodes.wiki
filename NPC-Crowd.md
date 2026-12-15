@@ -24,11 +24,10 @@ With a Pixel Art Palette connected the crowd is drawn palette-locked. **Endesga 
 
 ## Failure modes and limits
 
-- **"olive skin"** draws green, orc-like skin on this model; the node uses "light brown skin" instead.
+- **"olive skin"** draws green, orc-like skin on this model; the default skin list uses "light brown skin" instead.
 - `cropped` hair is sometimes drawn bald.
 - Farthest-point picking favours unusual NPCs: look over the crowd before shipping it.
 - The legless-bust check occasionally drops a stubby full figure (cheap at 2× oversampling).
 - Front views only. Turbo was not checked by eye for crowds.
-- Words for children, undress words and ethnicity words are refused; describe people by skin and hair.
 
 In the [[Game-Jam Kit]], `npcs: 24` in a theme adds a crowd.
